@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halk Anket Formu - Tez Çalışması</title>
+    <style>
+        :root { --primary: #2e7d32; --bg-color: #f0f4f1; --card-bg: #ffffff; --text-main: #333333; --text-muted: #666666; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; margin: 0; padding: 20px 10px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background-color: var(--card-bg); padding: 30px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .header-card { border-top: 8px solid var(--primary); }
+        h1 { margin-top: 0; color: var(--primary); font-size: 24px;}
+        h2 { font-size: 18px; border-bottom: 2px solid var(--bg-color); padding-bottom: 10px; margin-top: 0;}
+        .question { margin-bottom: 25px; }
+        .q-title { font-weight: 600; display: block; margin-bottom: 10px; font-size: 16px; }
+        .options-group label { display: block; margin-bottom: 8px; cursor: pointer; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; transition: 0.2s; }
+        .options-group label:hover { background-color: #f9f9f9; }
+        input[type="text"] { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+
+        .photo-container { margin-bottom: 40px; border-bottom: 2px dashed #ccc; padding-bottom: 20px; }
+        .photo-container img { width: 100%; height: auto; max-height: 500px; object-fit: contain; border-radius: 6px; margin-bottom: 15px; background-color: #f9f9f9; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .likert-row { background: #fdfdfd; border: 1px solid #eee; padding: 15px; margin-bottom: 12px; border-radius: 6px; }
+        .likert-title { font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+
+        /* OLUMLU/OLUMSUZ SAGA SOLA YASLAMA */
+        .likert-guide { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-bottom: 8px; padding: 0 5px; }
+        .guide-left { color: #d32f2f; }
+        .guide-right { color: #388e3c; }
+
+        .likert-scale { display: flex; justify-content: space-between; gap: 5px; }
+        .likert-scale label { flex: 1; text-align: center; background: #f4f4f4; padding: 10px 2px; border-radius: 4px; font-size: 14px; cursor: pointer; border: none; font-weight: bold; }
+        .likert-scale label:hover { background: #e0e0e0; }
+
+        .submit-btn { background-color: var(--primary); color: white; border: none; padding: 15px 20px; font-size: 18px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: bold; box-shadow: 0 4px 6px rgba(0,128,0,0.2); transition: 0.3s; }
+        .submit-btn:hover { background-color: #235e26; }
+        .submit-btn:disabled { background-color: #999; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card header-card">
+        <h1>Halk Anket Formu</h1>
+        <p><strong>Değerli Katılımcı,</strong></p>
+        <p>Bu anket formu İstanbul Cerrahpaşa Üniversitesi Peyzaj Mimarlığı Bölümü’n de hazırlanmakta olan yüksek lisans tez çalışmasında kullanılmak üzere üretilmiştir. Bu araştırma Gümüşdere ve Zekeriyaköy mahalleleri örneğinde üretken peyzaj alanlarının sürekliliği ve kenti besleyen rolünün korunmasının ışığında farkındalığını artırmak, çevre bilincini geliştirmek amacıyla doğa algısı üzerine etkilerinin araştırılmasını hedeflenmiştir. Bu doğrultuda anket uygulaması alandaki farklı paydaş gruplarına yapılacaktır. Bu ankete katıldığınız ve vakit ayırdığınız için teşekkür ederim.</p>
+        <p style="font-size: 14px; color: var(--text-muted);"><strong>Irmak IŞIK</strong> - İstanbul Cerrahpaşa Üniversitesi – Peyzaj Mimarlığı Bölümü</p>
+    </div>
+
+    <!-- SAF FORM, NETLIFY'I ARADAN ÇIKARIYORUZ -->
+    <form id="surveyForm">
+
+        <div class="card">
+            <h2>BÖLÜM 1: KATILIMCI BİLGİ FORMU (Sosyo Ekonomik Yapı)</h2>
+            <div class="question"><label class="q-title">1. Cinsiyetiniz</label><div class="options-group">
+                <label><input type="radio" name="01_Cinsiyet" value="Kadın" required> a. Kadın</label>
+                <label><input type="radio" name="01_Cinsiyet" value="Erkek"> b. Erkek</label>
+            </div></div>
+            <div class="question"><label class="q-title">2. Yaşınız</label><div class="options-group">
+                <label><input type="radio" name="02_Yas" value="18-25" required> a. 18-25</label>
+                <label><input type="radio" name="02_Yas" value="26-40"> b. 26-40</label>
+                <label><input type="radio" name="02_Yas" value="41-60"> c. 41-60</label>
+                <label><input type="radio" name="02_Yas" value="61+"> d. 61 ve üstü</label>
+            </div></div>
+            <div class="question"><label class="q-title">3. Eğitim durumunuz</label><div class="options-group">
+                <label><input type="radio" name="03_Egitim" value="Okur yazar değil" required> a. Okur yazar değil</label>
+                <label><input type="radio" name="03_Egitim" value="İlköğretim"> b. İlköğretim mezunu</label>
+                <label><input type="radio" name="03_Egitim" value="Lise"> c. Lise mezunu</label>
+                <label><input type="radio" name="03_Egitim" value="Üniversite"> d. Üniversite</label>
+                <label><input type="radio" name="03_Egitim" value="Master/Doktora"> e. Master / doktora</label>
+            </div></div>
+            <div class="question"><label class="q-title">4. Mesleğiniz</label><div class="options-group">
+                <label><input type="radio" name="04_Meslek" value="Mühendis/Mimar" required> a. Mühendis/Mimar</label>
+                <label><input type="radio" name="04_Meslek" value="Öğretmen"> b. Öğretmen</label>
+                <label><input type="radio" name="04_Meslek" value="Emekli"> c. Emekli</label>
+                <label><input type="radio" name="04_Meslek" value="Memur"> d. Memur</label>
+                <label><input type="radio" name="04_Meslek" value="Esnaf"> e. Esnaf</label>
+                <label><input type="radio" name="04_Meslek" value="Öğrenci"> f. Öğrenci</label>
+                <label><input type="radio" name="04_Meslek" value="Ev hanımı"> g. Ev hanımı</label>
+                <label><input type="radio" name="04_Meslek" value="Serbest Meslek"> h. Serbest Meslek</label>
+                <label><input type="radio" name="04_Meslek" value="Diğer"> ı. Diğer</label>
+                <input type="text" name="04_Meslek_Diger" placeholder="Diğer seçtiyseniz belirtiniz...">
+            </div></div>
+            <div class="question"><label class="q-title">5. Aylık gelir durumunuz</label><div class="options-group">
+                <label><input type="radio" name="05_Gelir" value="Gelirim yok" required> a. Gelirim yok</label>
+                <label><input type="radio" name="05_Gelir" value="Asgari ücret ve altı"> b. Asgari ücret ve altı</label>
+                <label><input type="radio" name="05_Gelir" value="Asgari ücret ve üstü"> c. Asgari ücret ve üstü</label>
+                <label><input type="radio" name="05_Gelir" value="Belirtmek istemiyorum"> d. Belirtmek istemiyorum</label>
+            </div></div>
+            <div class="question"><label class="q-title">6. Yaşadığınız yer?</label><div class="options-group">
+                <label><input type="radio" name="06_YasadigiYer" value="Köy/Kasaba" required> a. Köy / Kasaba</label>
+                <label><input type="radio" name="06_YasadigiYer" value="Şehir Merkezi"> b. Şehir Merkezi</label>
+                <label><input type="radio" name="06_YasadigiYer" value="Büyükşehir"> c. Büyükşehir</label>
+            </div></div>
+        </div>
+
+        <div class="card">
+            <h2>BÖLÜM 2: DOĞA VE YEŞİL ALAN DENEYİMİ</h2>
+            <div class="question"><label class="q-title">7. Kendinizi doğayla ne kadar ilişkili hissediyorsunuz?</label><div class="options-group">
+                <label><input type="radio" name="07_DogaIliski" value="Hiç ilişkili hissetmiyorum" required> a. Hiç ilişkili hissetmiyorum</label>
+                <label><input type="radio" name="07_DogaIliski" value="Az ilişkili"> b. Az ilişkili</label>
+                <label><input type="radio" name="07_DogaIliski" value="Orta düzeyde"> c. Orta düzeyde</label>
+                <label><input type="radio" name="07_DogaIliski" value="İlişkili"> d. İlişkili</label>
+                <label><input type="radio" name="07_DogaIliski" value="Çok ilişkili"> e. Çok ilişkili</label>
+            </div></div>
+            <div class="question"><label class="q-title">8. Haftada ortalama kaç gün yeşil alanları ziyaret edersiniz?</label><div class="options-group">
+                <label><input type="radio" name="08_YesilAlanZiyaret" value="Hiç" required> a. Hiç</label>
+                <label><input type="radio" name="08_YesilAlanZiyaret" value="1-2 gün"> b. 1-2 gün</label>
+                <label><input type="radio" name="08_YesilAlanZiyaret" value="3-4 gün"> c. 3-4 gün</label>
+                <label><input type="radio" name="08_YesilAlanZiyaret" value="5-6 gün"> d. 5-6 gün</label>
+                <label><input type="radio" name="08_YesilAlanZiyaret" value="Her gün"> e. Her gün</label>
+            </div></div>
+            <div class="question"><label class="q-title">9. Yeşil alanlarda genellikle en çok hangi faaliyetleri yaparsınız?</label><div class="options-group">
+                <label><input type="checkbox" name="09_Faaliyetler" value="Yürüyüş"> a. Yürüyüş</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Dinlenme"> b. Dinlenme</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Spor"> c. Spor</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Piknik"> d. Piknik</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Fotoğraf çekme"> e. Fotoğraf çekme</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Bitki gözleme"> f. Bitki gözleme</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Sebze/meyve yetiştirme"> g. Sebze/meyve yetiştirme</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Çocuklarla vakit geçirme"> h. Çocuklarla vakit geçirme</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Sosyalleşme"> i. Sosyalleşme</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Kitap okuma"> j. Kitap okuma</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Workshop/atölye"> k. Workshop/atölye</label>
+                <label><input type="checkbox" name="09_Faaliyetler" value="Diğer"> l. Diğer</label>
+            </div></div>
+            <div class="question"><label class="q-title">10. Bir yeşil alanı tercih etmenizde aşağıdaki özelliklerden hangileri etkilidir?</label><div class="options-group">
+                <label><input type="checkbox" name="10_TercihNedeni" value="Doğallık hissi"> a. Doğallık hissi</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Sessizlik"> b. Sessizlik</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Bitki çeşitliliği"> c. Bitki çeşitliliği</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Meyve/sebze üretimi"> d. Meyve/sebze üretimi</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Estetik görünüm"> e. Estetik görünüm</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Güvenlik"> f. Güvenlik</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Ulaşılabilirlik"> g. Ulaşılabilirlik</label>
+                <label><input type="checkbox" name="10_TercihNedeni" value="Sosyal etkinlikler"> h. Sosyal etkinlikler</label>
+            </div></div>
+            <div class="question"><label class="q-title">11. Açık yeşil alanları ne sıklıkla ziyaret edersiniz?</label><div class="options-group">
+                <label><input type="radio" name="11_AcikYesilZiyaret" value="Her gün" required> a. Her gün</label>
+                <label><input type="radio" name="11_AcikYesilZiyaret" value="Haftada bir"> b. Haftada bir</label>
+                <label><input type="radio" name="11_AcikYesilZiyaret" value="Haftada birkaç kez"> c. Haftada birkaç kez</label>
+                <label><input type="radio" name="11_AcikYesilZiyaret" value="Ayda birkaç kez"> d. Ayda birkaç kez</label>
+                <label><input type="radio" name="11_AcikYesilZiyaret" value="Nadiren"> e. Nadiren</label>
+                <label><input type="radio" name="11_AcikYesilZiyaret" value="Hiç"> f. Hiç</label>
+            </div></div>
+            <div class="question"><label class="q-title">12. Bir açık yeşil alanda ortalama ne kadar zaman geçirirsiniz?</label><div class="options-group">
+                <label><input type="radio" name="12_Zaman" value="30 dakikadan az" required> a. 30 dakikadan az</label>
+                <label><input type="radio" name="12_Zaman" value="1-2 saat"> b. 1-2 saat</label>
+                <label><input type="radio" name="12_Zaman" value="2-4 saat"> c. 2-4 saat</label>
+                <label><input type="radio" name="12_Zaman" value="4 saatten fazla"> d. 4 saatten fazla</label>
+            </div></div>
+        </div>
+
+        <div class="card">
+            <h2>BÖLÜM 3: ÜRETKEN PEYZAJ ALAN FARKINDALIĞI</h2>
+            <div class="question"><label class="q-title">13. Üretken peyzaj kavramını daha önce duydunuz mu?</label><div class="options-group">
+                <label><input type="radio" name="13_Kavram" value="Evet" required> a. Evet</label>
+                <label><input type="radio" name="13_Kavram" value="Hayır"> b. Hayır</label>
+                <label><input type="radio" name="13_Kavram" value="Emin değilim"> c. Emin değilim</label>
+            </div></div>
+            <div class="question"><label class="q-title">14. Aşağıdakilerden hangilerini üretken peyzaj alanı olarak değerlendirirsiniz?</label><div class="options-group">
+                <label><input type="checkbox" name="14_Degerlendirme" value="Topluluk bahçeleri"> a. Topluluk bahçeleri</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Kent bostanları"> b. Kent bostanları</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Meyve bahçeleri"> c. Meyve bahçeleri</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Eğitim amaçlı tarım alanları"> d. Eğitim amaçlı tarım alanları</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Sebze üretim bahçeleri"> e. Sebze üretim bahçeleri</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Dikey bahçe"> f. Dikey bahçe</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Yeşil çatı"> g. Yeşil çatı</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Klasik parklar"> h. Klasik parklar</label>
+                <label><input type="checkbox" name="14_Degerlendirme" value="Kent ormanları"> ı. Kent ormanları</label>
+            </div></div>
+            <div class="question"><label class="q-title">15. Bir park içerisinde sebze, meyve veya tıbbi-aromatik bitki yetiştirilmesini olumlu karşılarım.</label><div class="options-group">
+                <label><input type="radio" name="15_Olumlu" value="Kesinlikle Katılmıyorum" required> a. Kesinlikle Katılmıyorum</label>
+                <label><input type="radio" name="15_Olumlu" value="Katılmıyorum"> b. Katılmıyorum</label>
+                <label><input type="radio" name="15_Olumlu" value="Kararsızım"> c. Kararsızım</label>
+                <label><input type="radio" name="15_Olumlu" value="Katılıyorum"> d. Katılıyorum</label>
+                <label><input type="radio" name="15_Olumlu" value="Kesinlikle katılıyorum"> e. Kesinlikle katılıyorum</label>
+            </div></div>
+            <div class="question"><label class="q-title">16. Bitki yetiştirme deneyiminiz var mı?</label><div class="options-group">
+                <label><input type="checkbox" name="16_Deneyim" value="Deneyimim yok"> a. Deneyimim yok</label>
+                <label><input type="checkbox" name="16_Deneyim" value="İç mekan süs bitkileri/Saksı bitkileri"> b. İç mekan süs bitkileri/Saksı bitkileri</label>
+                <label><input type="checkbox" name="16_Deneyim" value="Hobi bahçesi/topluluk bahçesi vb"> c. Hobi bahçesi/topluluk bahçesi vb.</label>
+                <label><input type="checkbox" name="16_Deneyim" value="Tarımsal üretim"> d. Tarımsal üretim</label>
+            </div></div>
+            <div class="question"><label class="q-title">17. Kentlerde üretim yapılan Üretken peyzaj alanlarının sayısının artırılması gerektiğini düşünüyorum.</label><div class="options-group">
+                <label><input type="radio" name="17_Artis" value="Kesinlikle Katılmıyorum" required> a. Kesinlikle Katılmıyorum</label>
+                <label><input type="radio" name="17_Artis" value="Katılmıyorum"> b. Katılmıyorum</label>
+                <label><input type="radio" name="17_Artis" value="Kararsızım"> c. Kararsızım</label>
+                <label><input type="radio" name="17_Artis" value="Katılıyorum"> d. Katılıyorum</label>
+                <label><input type="radio" name="17_Artis" value="Kesinlikle katılıyorum"> e. Kesinlikle katılıyorum</label>
+            </div></div>
+            <div class="question"><label class="q-title">18. Üretken peyzaj alanı hiç ziyaret ettiniz mi?</label><div class="options-group">
+                <label><input type="radio" name="18_ZiyaretEtme" value="Evet" required> a. Evet</label>
+                <label><input type="radio" name="18_ZiyaretEtme" value="Hayır"> b. Hayır</label>
+                <label><input type="radio" name="18_ZiyaretEtme" value="Emin değilim"> c. Emin değilim</label>
+            </div></div>
+            <div class="question"><label class="q-title">19. Daha önce aşağıdaki alanlardan hangilerini ziyaret ettiniz?</label><div class="options-group">
+                <label><input type="checkbox" name="19_ZiyaretEdilenYer" value="Kent bostanı"> a. Kent bostanı</label>
+                <label><input type="checkbox" name="19_ZiyaretEdilenYer" value="Topluluk bahçesi"> b. Topluluk bahçesi</label>
+                <label><input type="checkbox" name="19_ZiyaretEdilenYer" value="Hobi bahçesi"> c. Hobi bahçesi</label>
+                <label><input type="checkbox" name="19_ZiyaretEdilenYer" value="Ekolojik çiftlik"> d. Ekolojik çiftlik</label>
+                <label><input type="checkbox" name="19_ZiyaretEdilenYer" value="Hasat etkinliği alanı"> e. Hasat etkinliği alanı</label>
+                <label><input type="checkbox" name="19_ZiyaretEdilenYer" value="Hiçbiri"> f. Hiçbiri</label>
+            </div></div>
+            <div class="question"><label class="q-title">20. Üretken peyzaj alanlarında hangi faaliyetlere katılmak isterdiniz?</label><div class="options-group">
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Sebze/meyve yetiştirme"> a. Sebze/meyve yetiştirme</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Hasat etkinlikleri"> b. Hasat etkinlikleri</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Kompost yapımı"> c. Kompost yapımı</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Bahçecilik eğitimi"> d. Bahçecilik eğitimi</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Workshop/atölyeler"> e. Workshop/atölyeler</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Çocuk etkinlikleri"> f. Çocuk etkinlikleri/çocukla katılım</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Gönüllü çalışmalar"> g. Gönüllü çalışmalar</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Sadece gözlem yapma"> h. Sadece gözlem yapma</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Fotoğraf çekme"> ı. Fotoğraf çekme</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="İnsanlarla tanışma"> j. İnsanlarla tanışma</label>
+                <label><input type="checkbox" name="20_FaaliyetKatilim" value="Katılmak istemem"> k. Katılmak istemem</label>
+            </div></div>
+            <div class="question"><label class="q-title">21. Yaşadığınız çevrede üretken peyzaj alanı bulunduğunu düşünüyor musunuz?</label><div class="options-group">
+                <label><input type="radio" name="21_CevredeVarmi" value="Evet" required> a. Evet</label>
+                <label><input type="radio" name="21_CevredeVarmi" value="Hayır"> b. Hayır</label>
+                <label><input type="radio" name="21_CevredeVarmi" value="Emin değilim"> c. Emin değilim</label>
+            </div></div>
+            <div class="question"><label class="q-title">22. Son bir yıl içerisinde herhangi bir üretken peyzaj alanı gördünüz mü?</label><div class="options-group">
+                <label><input type="radio" name="22_GordunuzMu" value="Evet" required> a. Evet</label>
+                <label><input type="radio" name="22_GordunuzMu" value="Hayır"> b. Hayır</label>
+                <label><input type="radio" name="22_GordunuzMu" value="Diğer"> c. Diğer</label>
+            </div></div>
+            <div class="question"><label class="q-title">23. Sizce bir yeşil alanda üretim faaliyetleri yapılması alanın kullanımını artırır mı?</label><div class="options-group">
+                <label><input type="radio" name="23_KullanimArtirirMi" value="Kesinlikle azaltır" required> a. Kesinlikle azaltır</label>
+                <label><input type="radio" name="23_KullanimArtirirMi" value="Azaltır"> b. Azaltır</label>
+                <label><input type="radio" name="23_KullanimArtirirMi" value="Etkilemez"> c. Etkilemez</label>
+                <label><input type="radio" name="23_KullanimArtirirMi" value="Artırır"> d. Artırır</label>
+                <label><input type="radio" name="23_KullanimArtirirMi" value="Kesinlikle artırır"> e. Kesinlikle artırır</label>
+            </div></div>
+        </div>
+
+        <div class="card">
+            <h2>BÖLÜM 4: DUYULARA YÖNELİK SORULAR</h2>
+            <p>Aşağıdaki fotoğrafları değerlendiriniz. Puanlama sistemi: <strong>-2(Çok Kötü), -1(Kötü), 0(Nötr), 1(İyi), 2(Çok İyi)</strong></p>
+            <hr>
+
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 1</h3>
+                <img src="foto1.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+1+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_1_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_1_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_1_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_1_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_1_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 2</h3>
+                <img src="foto2.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+2+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_2_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_2_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_2_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_2_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_2_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 3</h3>
+                <img src="foto3.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+3+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_3_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_3_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_3_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_3_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_3_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 4</h3>
+                <img src="foto4.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+4+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_4_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_4_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_4_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_4_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_4_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 5</h3>
+                <img src="foto5.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+5+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_5_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_5_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_5_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_5_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_5_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 6</h3>
+                <img src="foto6.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+6+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_6_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_6_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_6_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_6_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_6_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 7</h3>
+                <img src="foto7.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+7+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_7_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_7_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_7_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_7_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_7_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 8</h3>
+                <img src="foto8.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+8+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_8_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_8_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_8_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_8_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_8_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 9</h3>
+                <img src="foto9.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+9+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_9_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_9_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_9_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_9_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_9_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 10</h3>
+                <img src="foto10.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+10+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_10_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_10_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_10_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_10_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_10_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 11</h3>
+                <img src="foto11.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+11+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_11_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_11_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_11_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_11_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_11_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+            <div class="photo-container">
+                <h3 style="color: #2e7d32;">Fotoğraf 12</h3>
+                <img src="foto12.jpeg" loading="lazy" onerror="this.src='https://via.placeholder.com/800x500?text=Fotograf+12+Eksik'">
+    
+                <div class="likert-row">
+                    <div class="likert-title">1. Burası zihnimi rahatlatan bir ortam deneyimi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_1" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_1" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_1" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_1" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_1" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">2. Burada zaman geçirmek günlük rutinime ara vermemi sağlıyor.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_2" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_2" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_2" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_2" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_2" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">3. Burada dikkatimi çeken/merak uyandıran pek çok şey var.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_3" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_3" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_3" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_3" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_3" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">4. Burayı daha iyi tanımak ve öğrenmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_4" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_4" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_4" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_4" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_4" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">5. Burada daha fazla vakit geçirmek istiyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_5" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_5" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_5" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_5" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_5" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">6. Burası sıkıcı bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_6" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_6" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_6" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_6" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_6" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">7. Burası ilgi çekici bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_7" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_7" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_7" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_7" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_7" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">8. Burada görülmeye değer bir şey yok.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_8" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_8" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_8" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_8" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_8" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">9. Burası dikkat dağıtan ve kafa karıştırıcı kaotik bir yer.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_9" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_9" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_9" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_9" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_9" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">10. Burada yapmaktan keyif aldığım faaliyetleri yapabiliyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_10" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_10" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_10" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_10" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_10" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">11. Buraya ait olduğumu, bütünleştiğimi hissediyorum.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_11" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_11" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_11" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_11" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_11" value="2"><br>2</label>
+                    </div>
+                </div>
+        
+                <div class="likert-row">
+                    <div class="likert-title">12. Burada yolumu bulmak kolay.</div>
+                    <div class="likert-guide">
+                        <span class="guide-left">&larr; Olumsuz</span>
+                        <span class="guide-right">Olumlu &rarr;</span>
+                    </div>
+                    <div class="likert-scale">
+                        <label><input type="radio" name="Foto_12_Soru_12" value="-2" required><br>-2</label>
+                        <label><input type="radio" name="Foto_12_Soru_12" value="-1"><br>-1</label>
+                        <label><input type="radio" name="Foto_12_Soru_12" value="0"><br>0</label>
+                        <label><input type="radio" name="Foto_12_Soru_12" value="1"><br>1</label>
+                        <label><input type="radio" name="Foto_12_Soru_12" value="2"><br>2</label>
+                    </div>
+                </div>
+        </div>
+        </div>
+        <button type="submit" id="submitBtn" class="submit-btn">Anketi Tamamla ve Gönder</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("surveyForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.innerText = "Veriler İşleniyor, Lütfen Bekleyiniz...";
+        submitBtn.disabled = true;
+
+        const formData = new FormData(this);
+        const data = {};
+
+        // Çoklu seçimleri (checkbox) virgülle birleştiren döngü
+        for (let [key, value] of formData.entries()) {
+            if (data[key]) {
+                data[key] += ", " + value;
+            } else {
+                data[key] = value;
+            }
+        }
+
+        // BURAYA KOPYALADIGIN APPS SCRIPT URL'SINI YAPISTIR
+        const scriptURL = "https://script.google.com/macros/s/AKfycbxoEMux5Pc4xzzr3myJIj8JdI28c420itjwX7i2151MDE3tv7HXvZLbqEhIdXS1hgzjjw/exec";
+
+        fetch(scriptURL, {
+            method: "POST",
+            body: JSON.stringify(data),
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8",
+            }
+        })
+        .then(response => response.json())
+        .then(result => {
+            alert("Ankete katılımınız başarıyla kaydedilmiştir. Teşekkür ederiz!");
+            window.scrollTo(0,0);
+            document.getElementById("surveyForm").reset();
+            submitBtn.innerText = "Anketi Tamamla ve Gönder";
+            submitBtn.disabled = false;
+        })
+        .catch(error => {
+            alert("Sistemsel bir hata oluştu, lütfen tekrar deneyiniz.");
+            submitBtn.innerText = "Anketi Tamamla ve Gönder";
+            submitBtn.disabled = false;
+        });
+    });
+</script>
+</body>
+</html>
