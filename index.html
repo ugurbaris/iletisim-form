@@ -2493,18 +2493,20 @@
             }
         }
 
-        // BURAYA KOPYALADIGIN APPS SCRIPT URL'SINI YAPISTIR
+        // KENDİ APPS SCRIPT LİNKİNİ BURAYA YAPIŞTIRMAYI UNUTMA!
         const scriptURL = "https://script.google.com/macros/s/AKfycbxoEMux5Pc4xzzr3myJIj8JdI28c420itjwX7i2151MDE3tv7HXvZLbqEhIdXS1hgzjjw/exec";
 
+        // GÜNCELLENEN KISIM: no-cors eklendi.
         fetch(scriptURL, {
             method: "POST",
+            mode: "no-cors",
             body: JSON.stringify(data),
             headers: {
                 "Content-Type": "text/plain;charset=utf-8",
             }
         })
-        .then(response => response.json())
-        .then(result => {
+        .then(() => {
+            // Hata vermeden buraya gelirse başarılı kabul ediyoruz
             alert("Ankete katılımınız başarıyla kaydedilmiştir. Teşekkür ederiz!");
             window.scrollTo(0,0);
             document.getElementById("surveyForm").reset();
@@ -2512,7 +2514,8 @@
             submitBtn.disabled = false;
         })
         .catch(error => {
-            alert("Sistemsel bir hata oluştu, lütfen tekrar deneyiniz.");
+            alert("Bağlantı hatası oluştu, ancak verileriniz ulaşmış olabilir. Lütfen kontrol ediniz.");
+            console.error("Hata Detayı:", error);
             submitBtn.innerText = "Anketi Tamamla ve Gönder";
             submitBtn.disabled = false;
         });
